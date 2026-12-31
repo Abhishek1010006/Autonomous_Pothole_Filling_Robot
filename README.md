@@ -40,6 +40,7 @@ autonomous-pothole-filling-robot/
 └── recordings/
     └── .gitkeep                           # Output folder for annotated .avi videos & GPS .csv logs
 ---
+```
 
 ## Table of Contents
 
