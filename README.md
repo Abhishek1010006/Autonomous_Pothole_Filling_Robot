@@ -1,7 +1,44 @@
 # Autonomous Pothole Detection, Alignment & Filling Robot
 
 An end-to-end autonomous road-maintenance robotic system powered by an **NVIDIA Jetson Nano** and **Arduino Nano**. The robot patrols road surfaces in real time using a **TensorRT-accelerated YOLOv8** detector, visually aligns its filling mechanism over detected potholes, actuates a servo-driven hopper to fill them, logs **GPS coordinates** to CSV, and records annotated video. The repository also includes an **Intel RealSense RGB-D volumetric estimation module** for computing pothole surface area, depth profile, and fill volume.
+--- 
 
+## Repository Structure
+
+```text
+autonomous-pothole-filling-robot/
+├── README.md                              # Project documentation, wiring, setup & usage guide
+├── LICENSE                                # Repository license
+├── .gitignore                             # Ignores recordings, model binaries & cache files
+├── config/
+│   └── robot_config.yaml                  # Centralized ports, baud rates, thresholds & paths
+├── firmware/
+│   └── pothole_robot_controller/
+│       └── pothole_robot_controller.ino   # Arduino Nano BTS7960 motor & hopper servo firmware
+├── jetson/
+│   ├── requirements.txt                   # Python dependencies for Jetson Nano
+│   ├── config_loader.py                   # YAML configuration loader
+│   ├── robot_main.py                      # Dual-mode supervisor (Manual 'M' / Autonomous 'A')
+│   ├── manual_control.py                  # Keyboard teleoperation over USB serial
+│   └── autonomous_align_fill.py           # TensorRT YOLOv8 inference, alignment, fill & GPS/video log
+├── volume_estimation/
+│   ├── requirements.txt                   # Python dependencies for RealSense workstation
+│   └── realsense_volume.py                # RGB-D GrabCut segmentation & pothole volume estimation
+├── scripts/
+│   ├── export_onnx.py                     # Export YOLOv8 .pt weights to ONNX
+│   ├── build_trt_engine.sh                # Compile FP16 TensorRT .engine on Jetson Nano
+│   └── setup_jetson_uart.sh               # Enable /dev/ttyTHS1 UART & dialout permissions
+├── models/
+│   └── README.md                          # Guide for placing best.pt, best.onnx & .engine files
+├── hardware/
+│   ├── schematics/
+│   │   ├── pothole_robot_diagram.pdf      # Full Fritzing circuit & wiring schematic
+│   │   ├── pothole_robot_bom.png          # Hardware Bill of Materials diagram
+│   │   └── jetson_nano_pinout.png         # Jetson Nano J41 40-pin header & UART pinout
+│   └── docs/
+│       └── working_flowchart.png          # End-to-end system workflow diagram
+└── recordings/
+    └── .gitkeep                           # Output folder for annotated .avi videos & GPS .csv logs
 ---
 
 ## Table of Contents
