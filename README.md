@@ -231,46 +231,36 @@ Refer to the following files for the visual wiring information:
 
 ```text
 autonomous-pothole-filling-robot/
-│
-├── README.md
-├── LICENSE
-├── .gitignore
-│
+├── README.md                               # Full end-to-end docs with embedded hardware images & Mermaid diagram
+├── LICENSE                                 # MIT License
+├── .gitignore                              # Excludes weights (*.pt/*.onnx/*.engine), recordings, caches, venvs
 ├── config/
-│   └── robot_config.yaml
-│
+│   └── robot_config.yaml                   # Centralized ports, baud rates, camera, thresholds & paths
 ├── firmware/
 │   └── pothole_robot_controller/
-│       └── pothole_robot_controller.ino
-│
+│       └── pothole_robot_controller.ino    # Fixed L/R steering, align-crawl + settle + fill timing, serial flush
 ├── jetson/
 │   ├── requirements.txt
-│   ├── config_loader.py
-│   ├── robot_main.py
-│   ├── manual_control.py
-│   └── autonomous_align_fill.py
-│
+│   ├── config_loader.py                    # Loads robot_config.yaml with safe built-in defaults
+│   ├── robot_main.py                       # Clean Manual <-> Autonomous switching with proper Q exit handling
+│   ├── manual_control.py                   # Fixed P label, config-driven serial, clean exit codes
+│   └── autonomous_align_fill.py            # TensorRT + OpenCV NMS + safe 'S' on exit + --headless + GPS/AVI
 ├── volume_estimation/
 │   ├── requirements.txt
-│   └── realsense_volume.py
-│
+│   └── realsense_volume.py                 # CLI --model & --save-csv support + small-ROI GrabCut guard
 ├── scripts/
-│   ├── export_onnx.py
-│   ├── build_trt_engine.sh
-│   └── setup_jetson_uart.sh
-│
+│   ├── export_onnx.py                      # YOLOv8 best.pt -> best.onnx export script
+│   ├── build_trt_engine.sh                 # Builds FP16 best.engine on Jetson Nano via trtexec
+│   └── setup_jetson_uart.sh                # Disables nvgetty for /dev/ttyTHS1 & adds user to dialout
 ├── models/
-│   └── README.md
-│
+│   └── README.md                           # Placement & TensorRT build instructions
 ├── hardware/
 │   ├── schematics/
-│   │   ├── pothole_robot_diagram.pdf
-│   │   ├── pothole_robot_bom.png
-│   │   └── jetson_nano_pinout.png
-│   │
+│   │   ├── pothole_robot_diagram.pdf       # Original Fritzing schematic
+│   │   ├── pothole_robot_bom.png           # Original BOM / components list
+│   │   └── jetson_nano_pinout.png          # Original Jetson Nano J41 pinout
 │   └── docs/
-│       └── working_flowchart.png
-│
+│       └── working_flowchart.png           # Original working flowchart
 └── recordings/
     └── .gitkeep
 ```
