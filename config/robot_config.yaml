@@ -1,0 +1,39 @@
+# ==============================================================================
+# Autonomous Pothole Filling Robot - Central Configuration
+# Relative paths are resolved from the repository root directory.
+# ==============================================================================
+
+serial:
+  arduino_port: "/dev/ttyUSB0"
+  arduino_baud: 9600
+  gps_port: "/dev/ttyTHS1"
+  gps_baud: 115200
+
+camera:
+  device: 0                 # USB camera index (0 -> /dev/video0)
+  width: 640
+  height: 480
+  fps: 30
+  record_fps: 10.0
+
+model:
+  trt_engine: "models/best.engine"
+  yolo_weights: "models/best.pt"
+  input_size: 640
+  conf_thresh: 0.40
+  nms_iou_thresh: 0.45
+
+control:
+  center_band_px: 70        # Horizontal alignment tolerance from frame center
+  stop_y_px: 360            # Vertical trigger row (in 480 px frame)
+  fill_cooldown_sec: 8.0    # Must exceed Arduino align + settle + fill routine
+
+output:
+  recordings_dir: "recordings"
+  display_gui: true         # Set false (or pass --headless) when running over SSH
+
+volume_estimation:
+  conf_thresh: 0.50
+  min_contour_area_px: 500
+  collar_margin_px: 15
+  collar_step_px: 2

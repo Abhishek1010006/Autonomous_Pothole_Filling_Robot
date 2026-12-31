@@ -1,0 +1,6 @@
+# Jetson Nano Python dependencies
+# Note: OpenCV and TensorRT are preinstalled with NVIDIA JetPack L4T.
+pyserial>=3.5
+keyboard>=0.13.5
+numpy>=1.19.5
+PyYAML>=6.0

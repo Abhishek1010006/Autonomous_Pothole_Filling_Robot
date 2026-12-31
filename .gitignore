@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Model weights & compiled TensorRT engines (host weights in GitHub Releases)
+models/*.pt
+models/*.onnx
+models/*.engine
+models/*.trt
+
+# Runtime recordings & GPS logs
+recordings/*.avi
+recordings/*.mp4
+recordings/*.csv
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
